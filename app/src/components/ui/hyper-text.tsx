@@ -53,13 +53,14 @@ export function HyperText({
   }, [duration, reducedMotion, stop, text]);
 
   useEffect(() => {
-    if (!animateOnLoad || reducedMotion || !root.current || !window.IntersectionObserver) return;
+    const touchScreen = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    if ((!animateOnLoad && !touchScreen) || reducedMotion || !root.current || !window.IntersectionObserver) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         scramble();
         observer.disconnect();
       }
-    }, { threshold: 0.7 });
+    }, { threshold: touchScreen ? 0.25 : 0.7 });
     observer.observe(root.current);
     return () => observer.disconnect();
   }, [animateOnLoad, reducedMotion, scramble]);
