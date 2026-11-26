@@ -120,6 +120,5 @@
   .liquid-hero .contact-rich-card.is-visible{transform:translateY(0) scale(1)}
 }
 @media(max-width:360px){.liquid-hero h1{font-size:2.4rem}.liquid-hero .contact-socials{gap:6px}.liquid-hero .contact-socials a,.liquid-hero .contact-socials .contact-email{gap:5px;font-size:.69rem}}
-.about-art::before,.about-art::after{content:none}
     @media(max-width:720px){.site-header .brand{grid-column:1;grid-row:1}.site-header .header-actions{grid-column:2;grid-row:1;order:0;margin-left:0}.site-header .menu-trigger{grid-column:3;grid-row:1;order:0}}
     .hero-video{z-index:-3;filter:grayscale(1) contrast(1.12) brightness(.88)}.hero-video-tint{position:absolute;inset:0;z-index:-2;background:linear-gradient(112deg,#4c3275 4%,#b7a0f5 58%,#d4bb8a 100%);mix-blend-mode:color;opacity:.92;pointer-events:none}
