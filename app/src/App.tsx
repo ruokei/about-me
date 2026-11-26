@@ -15,8 +15,33 @@ function HeroBackgroundVideo() {
   const motionEnabled = useMotionEnabled();
 
   useEffect(() => {
-    if (motionEnabled) void video.current?.play().catch(() => {});
-    else video.current?.pause();
+    const element = video.current;
+    if (!element) return;
+    if (!motionEnabled) {
+      element.pause();
+      return;
+    }
+
+    const play = () => {
+      if (!document.hidden) void element.play().catch(() => {});
+    };
+    const playWhenVisible = () => {
+      if (!document.hidden) play();
+    };
+
+    play();
+    element.addEventListener("canplay", play);
+    document.addEventListener("visibilitychange", playWhenVisible);
+    window.addEventListener("pageshow", play);
+    // Mobile browsers may wait for a user gesture before allowing video playback.
+    window.addEventListener("pointerdown", play, { once: true });
+
+    return () => {
+      element.removeEventListener("canplay", play);
+      document.removeEventListener("visibilitychange", playWhenVisible);
+      window.removeEventListener("pageshow", play);
+      window.removeEventListener("pointerdown", play);
+    };
   }, [motionEnabled]);
 
   return <video ref={video} className="hero-video" src={BG_VIDEO} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />;
