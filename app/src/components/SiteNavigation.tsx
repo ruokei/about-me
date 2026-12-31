@@ -6,7 +6,8 @@ import { MotionToggle } from "@/components/MotionToggle";
 const sections = [
   { id: "about", label: "About", number: "01" },
   { id: "capabilities", label: "Capabilities", number: "02" },
-  { id: "focus", label: "Now", number: "03" },
+  { id: "certifications", label: "Certifications", number: "03" },
+  { id: "focus", label: "Now", number: "04" },
 ];
 
 export function SiteNavigation() {

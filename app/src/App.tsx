@@ -147,6 +147,23 @@ function App() {
           </div>
         </section>
 
+        <section className="section wrap" id="certifications" aria-labelledby="certifications-title">
+          <div className="section-head">
+            <div><SectionKicker text="Certifications" /><h2 className="section-heading" id="certifications-title"><HoverTitle text="Professional" /><br /><HoverTitle text="credentials." /></h2></div>
+            <p className="section-intro">Formal certifications in cloud administration and data analytics engineering.</p>
+          </div>
+          <div className="capabilities">
+            <article className="capability">
+              <h3>AZ-104</h3>
+              <div className="cap-detail"><p>Microsoft Certified: Azure Administrator Associate</p><div className="skill-tools">Microsoft · Earned December 2026</div></div>
+            </article>
+            <article className="capability">
+              <h3>DP-600</h3>
+              <div className="cap-detail"><p>Microsoft Certified: Fabric Analytics Engineer Associate</p><div className="skill-tools">Microsoft · Earned December 2026</div></div>
+            </article>
+          </div>
+        </section>
+
         <section className="section wrap" id="focus" aria-labelledby="focus-title">
           <div className="section-head">
             <div><SectionKicker text="Current focus" /><h2 className="section-heading" id="focus-title"><HoverTitle text="Making the next" /><br /><HoverTitle text="request easier." /></h2></div>
