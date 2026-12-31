@@ -150,16 +150,20 @@ function App() {
         <section className="section wrap" id="certifications" aria-labelledby="certifications-title">
           <div className="section-head">
             <div><SectionKicker text="Certifications" /><h2 className="section-heading" id="certifications-title"><HoverTitle text="Professional" /><br /><HoverTitle text="credentials." /></h2></div>
-            <p className="section-intro">Formal certifications in cloud administration and data analytics engineering.</p>
+            <p className="section-intro">Formal certifications in cloud infrastructure, Kubernetes administration, and analytics engineering.</p>
           </div>
           <div className="capabilities">
             <article className="capability">
-              <h3>AZ-104</h3>
+              <h3><HoverPreview kind="az104">AZ-104</HoverPreview></h3>
               <div className="cap-detail"><p>Microsoft Certified: Azure Administrator Associate</p><div className="skill-tools">Microsoft · Earned December 2026</div></div>
             </article>
             <article className="capability">
-              <h3>DP-600</h3>
+              <h3><HoverPreview kind="dp600">DP-600</HoverPreview></h3>
               <div className="cap-detail"><p>Microsoft Certified: Fabric Analytics Engineer Associate</p><div className="skill-tools">Microsoft · Earned December 2026</div></div>
+            </article>
+            <article className="capability">
+              <h3><HoverPreview kind="cka">CKA</HoverPreview></h3>
+              <div className="cap-detail"><p>Certified Kubernetes Administrator</p><div className="skill-tools">Linux Foundation / CNCF · Earned January 2026</div></div>
             </article>
           </div>
         </section>

@@ -16,6 +16,24 @@ const previews = {
     description: "Metrics, logs, and alerts help turn production signals into useful action.",
     flow: ["Metrics", "Logs", "Respond"],
   },
+  az104: {
+    kicker: "Microsoft · Earned Dec 2026",
+    title: "Azure Administrator Associate",
+    description: "Validates Azure administration skills across virtual networks, compute, storage, identity, security, governance, and monitoring.",
+    flow: ["Configure", "Secure", "Monitor"],
+  },
+  dp600: {
+    kicker: "Microsoft · Earned Dec 2026",
+    title: "Fabric Analytics Engineer Associate",
+    description: "Validates enterprise analytics skills in Microsoft Fabric, including data preparation, lakehouses and warehouses, semantic modeling, and analytics asset security.",
+    flow: ["Prepare", "Model", "Analyze"],
+  },
+  cka: {
+    kicker: "Linux Foundation / CNCF · Earned Jan 2026",
+    title: "Certified Kubernetes Administrator",
+    description: "A performance-based credential validating Kubernetes cluster administration, workload management, networking, storage, and troubleshooting.",
+    flow: ["Provision", "Operate", "Troubleshoot"],
+  },
 } as const;
 
 export type PreviewKey = keyof typeof previews;
@@ -45,7 +63,7 @@ export function HoverPreview({ kind, children }: { kind: PreviewKey; children: R
   return <span className="inline-preview" ref={root} data-open={open}>
     <button type="button" className="inline-preview-trigger" aria-expanded={open} aria-describedby={id} onClick={() => setOpen((value) => !value)}>{children}</button>
     <span className="inline-preview-card" id={id} role="tooltip">
-      <span className="inline-preview-kicker">How I work / {kind}</span>
+      <span className="inline-preview-kicker">{"kicker" in preview ? preview.kicker : `How I work / ${kind}`}</span>
       <strong>{preview.title}</strong>
       <span className="inline-preview-description">{preview.description}</span>
       <span className="inline-preview-flow" aria-hidden="true">{preview.flow.map((step, index) => <span className="inline-preview-step" key={step}>{step}{index < preview.flow.length - 1 && <span className="inline-preview-arrow">→</span>}</span>)}</span>
